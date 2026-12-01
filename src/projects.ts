@@ -23,7 +23,7 @@ export interface Site {
 }
 
 export const site: Site = {
-  title: "Your Name",
+  title: "Margo Burbank Portfolio",
   background: "background.JPG",
   instagram: "https://instagram.com/margo_burbank",
   email: "Margoburbank1@gmail.com",
