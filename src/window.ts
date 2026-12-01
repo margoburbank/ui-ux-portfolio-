@@ -1,6 +1,6 @@
 import "./windows.css";
 import "./sections.css";
-import "./getinfo.css";
+/*import "./getinfo.css"; */
 import { site } from "./projects";
 import type { Project } from "./projects";
 import { h, media, slug } from "./utils";
