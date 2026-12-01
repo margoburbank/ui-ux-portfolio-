@@ -5,7 +5,7 @@ import { h } from "./utils";
 export type AppId =
   | "indesign" | "photoshop" | "illustrator"
   | "caution" | "notes" | "photos" | "vscode" | "spotify"
-  | "instagram" | "pinterest" | "gmail" | "trash";
+  | "linkedin" | "pinterest" | "gmail" | "trash";
 
 const svg = (inner: string): string =>
   `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
@@ -57,8 +57,8 @@ const apps: Record<AppId, { label: string; html: string }> = {
         <path d="M30 52Q50 45 70 55" stroke-width="5"/>
         <path d="M33 65Q50 59 67 67" stroke-width="4"/></g>`),
   },
-  instagram: {
-    label: "Instagram",
+  linkedin: {
+    label: "linkedin",
     html: svg(`<g fill="none" stroke="#fff" stroke-width="6">
       <rect x="24" y="24" width="52" height="52" rx="15"/><circle cx="50" cy="50" r="12"/></g>
       <circle cx="66" cy="34" r="3" fill="#fff"/>`),
@@ -84,13 +84,13 @@ const apps: Record<AppId, { label: string; html: string }> = {
 const layout: AppId[][] = [
   ["indesign", "photoshop", "illustrator", "caution"],
   ["notes", "photos", "vscode", "spotify"],
-  ["instagram", "pinterest", "gmail"],
+  ["linkedin", "pinterest", "gmail"],
   ["trash"],
 ];
 
 /* Icons listed here become links. Anything else is just an icon. */
 const links: Partial<Record<AppId, string>> = {
-  instagram: site.instagram,
+  linkedin: site.linkedin,
   gmail: `mailto:${site.email}`,
   spotify: "https://open.spotify.com", 
   pinterest: " https://margoburbank.vercel.app/"  // change to your profile if you like
