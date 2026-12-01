@@ -1,0 +1,15 @@
+/* Multiple windows: cascade offsets, smaller default size, active/inactive look */
+.win {
+  width: min(560px, 90vw);
+  transform: translate(calc(-50% + var(--ox, 0px)), calc(-50% + var(--oy, 0px))) scale(.9);
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+.win.is-open {
+  transform: translate(calc(-50% + var(--ox, 0px)), calc(-50% + var(--oy, 0px))) scale(1);
+}
+.win.is-active { box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+.win .win__body { max-height: 70vh; }
+
+/* inactive windows look greyed out, like macOS */
+.win:not(.is-active) .win__bar { background: #f4f4f2; color: #a0a0a0; }
+.win:not(.is-active) .win__close { background: #d0d0d0; }
