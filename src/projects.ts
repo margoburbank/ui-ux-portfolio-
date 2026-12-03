@@ -43,7 +43,7 @@ export const site: Site = {
 export const projects: Project[] = [
   {
     title: "Arizona Tea Ad Series",
-    cover: "public/projects/arizona hero.png",          // PDF p.3: the three final ads together
+    cover: "public/projects/images/arizona hero.png",          // PDF p.3: the three final ads together
     meta: "Illustration · Print campaign · Student concept project",
     description: "Three illustrated posters celebrating the places Arizona Tea already lives: roller rinks, gas stations, and skate parks.",
     sections: [
@@ -55,7 +55,7 @@ export const projects: Project[] = [
       { heading: "Final", text: "Bold color, sharp-angled flames, and the can front and center. I mocked the posters up as a wall print and an \"Arizona Land\" display to show how the series could live in a real space.",
         images: ["projects/arizona-mockup-1.jpg", "projects/arizona-mockup-2.jpg"] }, // p.24
     ],
-    deck: "public/projects/arizona/arizona process book.pdf",
+    deck: "public/projects/images/arizona/arizona process book.pdf",
   },
 
 ];
