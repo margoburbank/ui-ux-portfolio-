@@ -84,13 +84,6 @@ function renderStory(p: Project, seed: number): HTMLElement {
   head.append(icon, names);
   wrap.append(head);
 
-  const preview = disclosure("Preview:");
-  const hero = h("figure", "gi__hero");
-  hero.append(media(p.title, p.images?.[0] ?? p.cover, seed));
-  preview.body.append(hero);
-  if (p.description) preview.body.append(textBox([p.description]));
-  wrap.append(preview.root);
-
   if (p.meta) {
     const d = disclosure("Details:");
     const row = h("p", "gi__row");
