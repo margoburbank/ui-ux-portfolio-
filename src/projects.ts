@@ -19,7 +19,7 @@ export interface Project {
   description?: string;     // optional text in the opened window
   meta?: string;            // small label above the intro, e.g. "Illustration · Print"
   sections?: Section[];     // story layout: hero image, intro, then these sections
-  deck?: string;            // process book PDF in public/, e.g. "decks/arizona.pdf"
+  deck?: string;            // process book path relative to public/, e.g. "images/projects/arizona.pdf"
   link?: string;            // optional "Visit project" button
 }
 
@@ -55,7 +55,7 @@ export const projects: Project[] = [
       { heading: "Final", text: "Bold color, sharp-angled flames, and the can front and center. I mocked the posters up as a wall print and an \"Arizona Land\" display to show how the series could live in a real space.",
         images: ["public/projects/arizona-mockup-1.jpg", "public/projects/arizona-mockup-2.jpg"] }, // p.24
     ],
-    deck: "public/projects/arizona process book.pdf",
+    deck: "images/projects/arizona process book.pdf",
   },
 
 ];
