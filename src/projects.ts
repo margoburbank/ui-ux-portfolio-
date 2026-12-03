@@ -51,7 +51,7 @@ export const projects: Project[] = [
       { heading: "Final", text: "Bold color, sharp-angled flames, and the can front and center. I mocked the posters up as a wall print and an \"Arizona Land\" display to show how the series could live in a real space.",
         images: ["projects/arizona-mockup-1.jpg", "projects/arizona-mockup-2.jpg"] }, // p.24
     ],
-    deck: "images/projects/arizona process deck.JPG",
+    deck: "/arizona process deck.pdf",
   },
 
 ];
