@@ -43,8 +43,9 @@ function linkRow(p: Project): HTMLElement | null {
   const links: [string, string][] = [];
   if (p.link) links.push(["Visit project", p.link]);
   if (p.deck) {
-    const href = p.deck.startsWith("http") ? p.deck : `${import.meta.env.BASE_URL}${p.deck}`;
-    links.push(["View full process book (PDF)", href]);
+    const href = p.deck.startsWith("http")
+  ? p.deck
+  : encodeURI(`${import.meta.env.BASE_URL}${p.deck}`);
   }
   if (!links.length) return null;
   const row = h("div", "links");
