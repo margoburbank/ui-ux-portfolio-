@@ -43,7 +43,7 @@ export const site: Site = {
 export const projects: Project[] = [
   {
     title: "Arizona Tea Ad Series",
-    cover: "arizona/arizona hero.png",          // PDF p.3: the three final ads together
+    cover: "public/arizona/arizona hero.png",          // PDF p.3: the three final ads together
     meta: "Illustration · Print campaign · Student concept project",
     description: "Three illustrated posters celebrating the places Arizona Tea already lives: roller rinks, gas stations, and skate parks.",
     sections: [
