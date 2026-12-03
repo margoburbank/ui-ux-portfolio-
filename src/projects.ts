@@ -57,7 +57,7 @@ export const projects: Project[] = [
 
  {
     title: "Campus to Crag",
-    cover: "projects/crag-hero.jpg",             // PDF p.3: the sell sheet
+    cover: "projects/crag hero.jpg",             // PDF p.3: the sell sheet
     sections: [
       { heading: "Overview", text: "Fjällräven's mission is to get more people outdoors. I used climbing as the bridge to campus life: ropes, carabiners, and rock faces became a three-pattern system (simple, toss, and hero) that sits on a Kånken-style backpack without losing the brand's look." },
       { heading: "Research", text: "I studied Fjällräven's history, mission, and colors, then looked at how Vans, Rifle Paper Co., and Vera Bradley build identity through pattern. I wrote a persona, Avery, a 20-year-old student who wants a bag that lasts but doesn't look like everyone else's. Her frustrations with boring and cheap bags shaped the brief." },
