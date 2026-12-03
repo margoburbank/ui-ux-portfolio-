@@ -84,14 +84,6 @@ function renderStory(p: Project, seed: number): HTMLElement {
   head.append(icon, names);
   wrap.append(head);
 
-  if (p.meta) {
-    const d = disclosure("Details:");
-    const row = h("p", "gi__row");
-    row.append(h("span", "gi__label", "Type:"), document.createTextNode(p.meta.split(" · ").join(" > ")));
-    d.body.append(row);
-    wrap.append(d.root);
-  }
-
   (p.sections ?? []).forEach((sec, si) => {
     const d = disclosure(`${sec.heading}:`);
     const paras = Array.isArray(sec.text) ? sec.text : sec.text ? [sec.text] : [];
@@ -153,12 +145,6 @@ export function openWindow(p: Project, seed: number, _z?: number): void {
     const files: (string | undefined)[] = p.images?.length ? p.images : [p.cover];
     files.forEach((f, i) => body.append(media(p.title, f, seed + i)));
     const links = linkRow(p);
-    if (p.description || links) {
-      const text = h("div", "win__text");
-      if (p.description) text.append(h("p", "", p.description));
-      if (links) text.append(links);
-      body.append(text);
-    }
   }
 
   w.append(bar, body);

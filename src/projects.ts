@@ -16,8 +16,6 @@ export interface Project {
   title: string;            // shown under the icon and in the window title
   cover?: string;           // the small icon image, e.g. "projects/one-cover.jpg"
   images?: string[];        // images shown when opened (falls back to cover)
-  description?: string;     // optional text in the opened window
-  meta?: string;            // small label above the intro, e.g. "Illustration · Print"
   sections?: Section[];     // story layout: hero image, intro, then these sections
   deck?: string;            // process book path relative to public/, e.g. "images/projects/arizona.pdf"
   link?: string;            // optional "Visit project" button
@@ -44,8 +42,6 @@ export const projects: Project[] = [
   {
     title: "Arizona Tea Ad Series",
     cover: "projects/arizona hero.JPG",          // PDF p.3: the three final ads together
-    meta: "Illustration · Print campaign · Student concept project",
-    description: "Three illustrated posters celebrating the places Arizona Tea already lives: roller rinks, gas stations, and skate parks.",
     sections: [
       { heading: "Overview", text: "Arizona has barely advertised since 1992. It grew through its packaging and word of mouth, so I made its fans the story. The goal was a trio of print ads that feel like a thank-you to the people and places that built the brand, while staying instantly recognizable as Arizona." },
       { heading: "Research", text: "Competitors like Snapple, Lipton, and Pure Leaf lean on realistic photography and health claims. Arizona stands apart through bold illustration and pattern, so I doubled down on that instead of competing on realism. A mind map of the brand pulled out its strongest associations: cherry blossoms, the 99-cent price, gas stations, and skate culture.",
