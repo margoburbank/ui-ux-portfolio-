@@ -1,0 +1,51 @@
+/* Mac "Get Info" look for project windows: traffic lights, disclosure arrows */
+.win.win--story {
+  width: min(620px, 94vw); background: #eeeceb; border-radius: 12px; color: #111;
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 24px 60px rgba(0,0,0,.35);
+}
+.win--story .win__bar { background: transparent; border-bottom: 1px solid #bdbbb9; padding: 12px 14px; gap: 8px; }
+.win--story .win__title { flex: 1; margin: 0 0 0 6px; text-align: left; text-transform: none; font-size: 1rem; font-weight: 500; color: #222; }
+.win--story .win__close, .win--story .win__dot { width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
+.win--story .win__close { background: #d9695f; }
+.win__dot--min { background: #e6bc4d; }
+.win__dot--max { background: #6ac04e; }
+.win.win--story:not(.is-active) .win__bar { background: transparent; color: #222; }
+.win.win--story:not(.is-active) .win__close, .win.win--story:not(.is-active) .win__dot { background: #d0cfce; }
+.win--story .win__body { max-height: 80vh; }
+
+.gi { padding: 14px 16px 22px; }
+.gi__head { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; }
+.gi__icon { width: 56px; height: 56px; flex: none; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0,0,0,.2); }
+.gi__icon > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gi__title { font-size: 1.05rem; font-weight: 700; }
+.gi__author { margin-top: 6px; font-size: 1.05rem; }
+.gi__box { margin-top: 10px; padding: 11px 14px; background: #fff; border-radius: 3px; }
+.gi__box:first-child { margin-top: 2px; }
+
+.gi__sec { margin-top: 10px; }
+.gi__sum { display: flex; align-items: center; gap: 8px; padding: 4px 0; list-style: none; cursor: pointer; font-size: 1rem; user-select: none; }
+.gi__sum::-webkit-details-marker { display: none; }
+.gi__sum::before {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 6px 3px 3px;
+  border-right: 1.5px solid #8a8987; border-bottom: 1.5px solid #8a8987;
+  transform: rotate(-45deg); transition: transform .18s;
+}
+.gi__sec[open] > .gi__sum::before { transform: rotate(45deg); }
+.gi__sum:focus-visible { outline: 2px solid var(--select, #2a5bd7); border-radius: 4px; }
+.gi__body { padding: 6px 0 4px; }
+.gi__body > :not(.gi__box) { margin-left: 26px; }   /* boxes run full width; everything else is indented */
+.gi__label { margin-right: 4px; }
+.gi__p { font-size: .95rem; line-height: 1.6; color: #555; }
+.gi__p + .gi__p { margin-top: 12px; }
+.gi__row { font-size: 1rem; }
+
+.gi__hero { margin: 0; }
+.gi__hero > img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.gi__hero > div { aspect-ratio: 16 / 10; border-radius: 14px; }
+.gi .story__images figure > * { border-radius: 10px; }
+
+.gi .links { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d3d1cf; }
+.gi .win__link { background: #fff; color: #111; border: .5px solid #bdbbb9; box-shadow: 0 1px 1px rgba(0,0,0,.08); font-weight: 500; }
+.gi .win__link:hover { background: #f6f5f4; }
+@media (prefers-reduced-motion: reduce) { .gi__sum::before { transition: none; } }
