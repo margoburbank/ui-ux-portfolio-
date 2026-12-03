@@ -1,59 +1,192 @@
-/* macOS-style dock: frosted bar, squircle icons, soft shadows */
+
+/* macOS-inspired dock */
 nav.dock {
-  gap: 14px; padding: 8px 12px; border-radius: 26px;
-  background: rgba(255,255,255,.28);
-  border: 1px solid rgba(255,255,255,.5);
-  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  backdrop-filter: blur(24px) saturate(1.6);
-}
-.dock .dock__sep { width: 1px; height: 44px; background: rgba(255,255,255,.55); }
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 13px;
+  border-radius: 26px;
 
-/* base tile */
+  background: rgba(245, 245, 250, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+}
+
+/* Divider between app groups */
+.dock .dock__sep {
+  width: 1px;
+  height: 42px;
+  margin: 0 2px;
+  background: rgba(100, 100, 110, 0.35);
+}
+
+/* App icon base */
 .dock .dock__item {
-  position: relative; width: 56px; height: 56px; padding: 0;
-  border-radius: 22.5%; overflow: hidden;
-  background: #fff; color: inherit;
-  box-shadow: 0 3px 8px rgba(0,0,0,.3), 0 0 0 .5px rgba(0,0,0,.15);
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+
+  width: 58px;
+  height: 58px;
+  padding: 0;
+
+  border: none;
+  border-radius: 22%;
+  overflow: visible;
+
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+
+  box-shadow:
+    0 4px 9px rgba(0, 0, 0, 0.24),
+    0 0 0 0.5px rgba(0, 0, 0, 0.12);
+
   transform-origin: 50% 100%;
-  transition: transform .12s ease-out;
-}
-.dock .dock__item:hover { transform: none; }          /* magnification is done in dock.ts */
-.dock .dock__item svg { display: block; width: 100%; height: 100%; }
-.dock .dock__item::after {                             /* top-light sheen + edge, like macOS */
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%);
-  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.35), inset 0 -1px 2px rgba(0,0,0,.12);
+  transition: transform 0.12s ease-out;
+  cursor: pointer;
 }
 
-/* icons with no tile (like the real caution + trash icons) */
-.dock .app-caution, .dock .app-trash {
-  background: none; box-shadow: none; overflow: visible; border-radius: 0;
-}
-.dock .app-caution::after, .dock .app-trash::after { display: none; }
-.dock .app-caution svg, .dock .app-trash svg { filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
-
-/* Adobe */
-.dock .app-indesign, .dock .app-photoshop, .dock .app-illustrator {
-  font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.dock .app-indesign    { background: #49021f; color: #ff3d7f; box-shadow: inset 0 0 0 2px #ff3d7f, 0 3px 8px rgba(0,0,0,.3); }
-.dock .app-photoshop   { background: #001e36; color: #31a8ff; box-shadow: inset 0 0 0 2px #31a8ff, 0 3px 8px rgba(0,0,0,.3); }
-.dock .app-illustrator { background: #330000; color: #ff9a00; box-shadow: inset 0 0 0 2px #ff9a00, 0 3px 8px rgba(0,0,0,.3); }
-
-.dock .app-spotify   { background: #191414; }
-.dock .app-instagram {
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+/* Keep the artwork clipped to the rounded icon */
+.dock .dock__item svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
 }
 
-/* click bounce */
+/* Subtle glass highlight */
+.dock .dock__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    transparent 42%
+  );
+
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Caution and Trash have no square background */
+.dock .app-caution,
+.dock .app-trash {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.dock .app-caution svg,
+.dock .app-trash svg {
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.dock .app-caution::after,
+.dock .app-trash::after {
+  display: none;
+}
+
+/* Hover labels, like the macOS Dock */
+.dock .dock__item::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 20;
+
+  left: 50%;
+  bottom: calc(100% + 13px);
+  transform: translate(-50%, 5px);
+
+  padding: 6px 10px;
+  border-radius: 7px;
+
+  background: rgba(35, 35, 38, 0.88);
+  color: white;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s ease;
+}
+
+/* Show tooltip on hover and keyboard focus */
+.dock .dock__item:hover::before,
+.dock .dock__item:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Keyboard focus */
+.dock .dock__item:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 4px;
+}
+
+/* Bounce animation when clicked */
 @keyframes dock-bounce {
   0%, 100% { transform: translateY(0); }
   35% { transform: translateY(-22px); }
   65% { transform: translateY(0); }
   80% { transform: translateY(-8px); }
 }
-.dock .dock__item.is-bouncing { animation: dock-bounce .7s ease-out; }
 
-@media (max-width: 600px) { .dock .dock__item { width: 44px; height: 44px; } nav.dock { gap: 8px; } }
+.dock .dock__item.is-bouncing {
+  animation: dock-bounce 0.7s ease-out;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  nav.dock {
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 22px;
+  }
+
+  .dock .dock__item {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dock .dock__sep {
+    height: 34px;
+    margin: 0 1px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .dock .dock__item,
+  .dock .dock__item::before {
+    transition: none;
+  }
+
+  .dock .dock__item.is-bouncing {
+    animation: none;
+  }
+}
