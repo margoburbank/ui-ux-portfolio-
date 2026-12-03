@@ -43,19 +43,19 @@ export const site: Site = {
 export const projects: Project[] = [
   {
     title: "Arizona Tea Ad Series",
-    cover: "arizona hero.JPG",          // PDF p.3: the three final ads together
+    cover: "projects/arizona hero.JPG",          // PDF p.3: the three final ads together
     meta: "Illustration · Print campaign · Student concept project",
     description: "Three illustrated posters celebrating the places Arizona Tea already lives: roller rinks, gas stations, and skate parks.",
     sections: [
       { heading: "Overview", text: "Arizona has barely advertised since 1992. It grew through its packaging and word of mouth, so I made its fans the story. The goal was a trio of print ads that feel like a thank-you to the people and places that built the brand, while staying instantly recognizable as Arizona." },
       { heading: "Research", text: "Competitors like Snapple, Lipton, and Pure Leaf lean on realistic photography and health claims. Arizona stands apart through bold illustration and pattern, so I doubled down on that instead of competing on realism. A mind map of the brand pulled out its strongest associations: cherry blossoms, the 99-cent price, gas stations, and skate culture.",
-        images: ["arizona/arizona-mindmap.jpg"] },                                  // p.15
+        images: ["projects/arizona-mindmap.jpg"] },                                  // p.15
       { heading: "Process", text: ["I explored three concepts: ingredients, negative-space cans, and a \"cult following\" idea built around where people actually drink Arizona. The third won because it was the most ownable and worked as collectible prints.", "Tight sketches of roller blading, a gas station, and a skate park came next. In revisions I built out the skate park background, added a ramp for motion, and matched the lettering across all three so they read as one series."],
-        images: ["arizona/arizona-concepts.jpg", "arizona/arizona-sketches.jpg"] },   // p.19, p.22
+        images: ["projects/arizona-concepts.jpg", "projects/arizona-sketches.jpg"] },   // p.19, p.22
       { heading: "Final", text: "Bold color, sharp-angled flames, and the can front and center. I mocked the posters up as a wall print and an \"Arizona Land\" display to show how the series could live in a real space.",
-        images: ["arizona/arizona-mockup-1.jpg", "arizona/arizona-mockup-2.jpg"] }, // p.24
+        images: ["projects/arizona-mockup-1.jpg", "projects/arizona-mockup-2.jpg"] }, // p.24
     ],
-    deck: "arizona process deck.pdf",
+    deck: "projects/arizona process deck.pdf",
   },
 
 ];
