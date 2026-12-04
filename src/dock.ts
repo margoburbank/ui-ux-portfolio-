@@ -7,7 +7,22 @@ export type AppId =
   | "caution" | "notes" | "photos" | "vscode" | "spotify"
   | "linkedin" | "pinterest" | "gmail" | "trash";
 
-const svg = (inner: string): string =>
+const iconFiles: Partial<Record<AppId, string>> = {
+  indesign: "icons/indesign.png",
+  photoshop: "icons/photoshop.png",
+  illustrator: "icons/illustrator.png",
+  notes: "icons/notes.png",
+  photos: "icons/photos.png",
+  vscode: "icons/vscode.png",
+  spotify: "icons/spotify.png",
+  linkedin: "icons/linkedin.png",
+  pinterest: "icons/pinterest.png",
+  gmail: "icons/gmail.png",
+  trash: "icons/trash.png",
+  caution: "icons/caution.png",
+};
+
+  const svg = (inner: string): string =>
   `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
 
 const petalColors = ["#ffd60a", "#ff9f0a", "#ff453a", "#ff375f", "#bf5af2", "#0a84ff", "#64d2ff", "#30d158"];
@@ -83,11 +98,6 @@ const apps: Record<AppId, { label: string; html: string }> = {
       <path d="M36 36 38 90M50 36V91M64 36 62 90M25 52H75M27 70H73" stroke="#9a9aa6" stroke-width="1.5" opacity=".8"/>`),
   },
 };
-
-/* EXACT ICONS (optional): copy any app's real icon as a PNG, save it in
-   public/images/icons/, and list it here. Listed apps use your PNG instead of the drawn icon.
-   Example:  photoshop: "icons/photoshop.png"  */
-const iconFiles: Partial<Record<AppId, string>> = {};
 
 /* EDIT HERE: each inner list is a group, groups are separated by a divider */
 const layout: AppId[][] = [
