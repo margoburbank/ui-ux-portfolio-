@@ -89,3 +89,7 @@ nav.dock {
 }
 .dock .dock__item .dock__icon.dock__icon--img::after { display: none; }
 .dock .dock__icon--img img { filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
+
+.dock .app-pinterest .dock__icon--img img {
+  transform: scale(.85);
+}
