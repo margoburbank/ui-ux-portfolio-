@@ -1,6 +1,6 @@
 import "./dock.css";
 import { site } from "./projects";
-import { h } from "./utils";
+import { asset, h } from "./utils";
 
 export type AppId =
   | "indesign" | "photoshop" | "illustrator"
@@ -12,13 +12,13 @@ const svg = (inner: string): string =>
 
 const petalColors = ["#ffd60a", "#ff9f0a", "#ff453a", "#ff375f", "#bf5af2", "#0a84ff", "#64d2ff", "#30d158"];
 const petals = petalColors
-  .map((c, i) => `<ellipse cx="50" cy="32" rx="12" ry="19" fill="${c}" fill-opacity=".85" transform="rotate(${i * 45} 50 50)" style="mix-blend-mode:multiply"/>`)
+  .map((c, i) => `<ellipse cx="50" cy="31" rx="12" ry="19" fill="${c}" fill-opacity=".88" transform="rotate(${i * 45} 50 50)" style="mix-blend-mode:multiply"/>`)
   .join("");
 
 const apps: Record<AppId, { label: string; html: string }> = {
-  indesign:    { label: "InDesign",     html: "Id" },
-  photoshop:   { label: "Photoshop",    html: "Ps" },
-  illustrator: { label: "Illustrator",  html: "Ai" },
+  indesign:    { label: "Adobe InDesign",    html: "Id" },
+  photoshop:   { label: "Adobe Photoshop",   html: "Ps" },
+  illustrator: { label: "Adobe Illustrator", html: "Ai" },
   caution: {
     label: "Caution",
     html: svg(`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
@@ -27,7 +27,52 @@ const apps: Record<AppId, { label: string; html: string }> = {
       <path d="M50 42V62" stroke="#3a2a00" stroke-width="8" stroke-linecap="round"/>
       <circle cx="50" cy="73" r="4.5" fill="#3a2a00"/>`),
   },
-  photos: { label: "Photos", html: svg(`<rect width="100" height="100" fill="#fff"/>${petals}`) },
+  notes: {
+    label: "Notes",
+    html: svg(`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffdf3d"/><stop offset="1" stop-color="#ffc800"/></linearGradient></defs>
+      <rect width="100" height="100" fill="#fffefa"/>
+      <rect width="100" height="27" fill="url(#ng)"/>
+      <path d="M17 47H83M17 63H83M17 79H62" stroke="#dcdce1" stroke-width="3" stroke-linecap="round"/>`),
+  },
+  photos: { label: "Photos", html: svg(`<rect width="100" height="100" fill="#fafafa"/>${petals}`) },
+  vscode: {
+    label: "Visual Studio Code",
+    html: svg(`<defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3bbcff"/><stop offset="1" stop-color="#0a74cf"/></linearGradient></defs>
+      <rect width="100" height="100" fill="#fff"/>
+      <g transform="translate(17 17) scale(2.75)"><path fill-rule="evenodd" fill="url(#vg)"
+        d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></g>`),
+  },
+  spotify: {
+    label: "Spotify",
+    html: svg(`<circle cx="50" cy="50" r="35" fill="#1ed760"/>
+      <g fill="none" stroke="#121212" stroke-linecap="round">
+        <path d="M26 37Q50 29 74 41" stroke-width="6.5"/>
+        <path d="M29.5 51Q50 44 70.5 54" stroke-width="5.5"/>
+        <path d="M33 65Q50 59 67 67" stroke-width="4.5"/></g>`),
+  },
+  linkedin: {
+    label: "LinkedIn",
+    html: svg(`<rect width="100" height="100" fill="#0a66c2"/>
+      <text x="17" y="77" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="64" letter-spacing="-2" fill="#fff">in</text>`),
+  },
+  pinterest: {
+    label: "Pinterest",
+    html: svg(`<rect width="100" height="100" fill="#e60023"/>
+      <circle cx="50" cy="50" r="36" fill="#fff"/>
+      <g fill="none" stroke="#e60023" stroke-width="7" stroke-linecap="round">
+        <path d="M46 77 54 37"/>
+        <path d="M52 37C65 34 74 42 71 53 68 63 59 66 50 62"/></g>`),
+  },
+  gmail: {
+    label: "Gmail",
+    html: svg(`<rect width="100" height="100" fill="#fff"/>
+      <path d="M16 34 26 42V72H16Z" fill="#4285f4"/>
+      <path d="M84 34 74 42V72H84Z" fill="#34a853"/>
+      <path d="M16 34 22 28 50 49 78 28 84 34 50 60Z" fill="#ea4335"/>
+      <path d="M84 34 78 28 74 31V42Z" fill="#fbbc04"/>`),
+  },
   trash: {
     label: "Trash",
     html: svg(`<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0">
@@ -37,48 +82,12 @@ const apps: Record<AppId, { label: string; html: string }> = {
       <ellipse cx="50" cy="28" rx="28" ry="6" fill="#dcdce2" stroke="#9a9aa6" stroke-width="2"/>
       <path d="M36 36 38 90M50 36V91M64 36 62 90M25 52H75M27 70H73" stroke="#9a9aa6" stroke-width="1.5" opacity=".8"/>`),
   },
-  notes: {
-    label: "Notes",
-    html: svg(`<rect width="100" height="100" fill="#fffef8"/>
-      <rect width="100" height="24" fill="#f9c80e"/>
-      <path d="M14 46H86M14 62H86M14 78H86" stroke="#d9d9d4" stroke-width="2.5"/>`),
-  },
-  vscode: {
-    label: "VS Code",
-    html: svg(`<rect width="100" height="100" fill="#fff"/>
-      <path fill-rule="evenodd" fill="#1f9cf0"
-        d="M68 12 90 22V78L68 88 32 55 18 66 10 62V38L18 34 32 45ZM68 32 46 50 68 68Z"/>`),
-  },
-  spotify: {
-    label: "Spotify",
-    html: svg(`<circle cx="50" cy="50" r="34" fill="#1ed760"/>
-      <g fill="none" stroke="#191414" stroke-linecap="round">
-        <path d="M27 38Q50 30 73 42" stroke-width="6"/>
-        <path d="M30 52Q50 45 70 55" stroke-width="5"/>
-        <path d="M33 65Q50 59 67 67" stroke-width="4"/></g>`),
-  },
-  linkedin: {
-    label: "linkedin",
-    html: svg(`<g fill="none" stroke="#fff" stroke-width="6">
-      <rect x="24" y="24" width="52" height="52" rx="15"/><circle cx="50" cy="50" r="12"/></g>
-      <circle cx="66" cy="34" r="3" fill="#fff"/>`),
-  },
-  pinterest: {
-    label: "Pinterest",
-    html: svg(`<rect width="100" height="100" fill="#fff"/>
-      <circle cx="50" cy="50" r="38" fill="#e60023"/>
-      <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
-        <path d="M45 78 54 36"/>
-        <path d="M52 36C66 33 75 42 72 53 69 63 59 67 49 62"/></g>`),
-  },
-  gmail: {
-    label: "Gmail",
-    html: svg(`<rect width="100" height="100" fill="#fff"/>
-      <path d="M16 34 26 42V72H16Z" fill="#4285f4"/>
-      <path d="M84 34 74 42V72H84Z" fill="#34a853"/>
-      <path d="M16 34 22 28 50 49 78 28 84 34 50 60Z" fill="#ea4335"/>`),
-  },
 };
+
+/* EXACT ICONS (optional): copy any app's real icon as a PNG, save it in
+   public/images/icons/, and list it here. Listed apps use your PNG instead of the drawn icon.
+   Example:  photoshop: "icons/photoshop.png"  */
+const iconFiles: Partial<Record<AppId, string>> = {};
 
 /* EDIT HERE: each inner list is a group, groups are separated by a divider */
 const layout: AppId[][] = [
@@ -93,7 +102,7 @@ const links: Partial<Record<AppId, string>> = {
   linkedin: "https://www.linkedin.com/in/margo-burbank/",
   pinterest: "https://www.pinterest.com/yourname",   // change to your profile
   gmail: `mailto:${site.email}`,
-  spotify: "https://open.spotify.com",   // change to your profile if you like
+  spotify: "https://open.spotify.com",               // change to your profile if you like
 };
 
 export function buildDock(dock: HTMLElement): void {
@@ -102,12 +111,28 @@ export function buildDock(dock: HTMLElement): void {
     group.forEach((id) => {
       const href = links[id];
       const item = href ? h("a", `dock__item app-${id}`) : h("span", `dock__item app-${id}`);
-      item.innerHTML = apps[id].html;
-      item.title = apps[id].label;
+      const file = iconFiles[id];
+
+      const icon = h("span", file ? "dock__icon dock__icon--img" : "dock__icon");
+      if (file) {
+        const im = new Image();
+        im.src = asset(file);
+        im.alt = "";
+        im.draggable = false;
+        icon.append(im);
+      } else {
+        icon.innerHTML = apps[id].html;
+      }
+
+      item.append(icon, h("span", "dock__label", apps[id].label));   // hover name, like the Mac dock
+      item.setAttribute("aria-label", apps[id].label);
       if (item instanceof HTMLAnchorElement && href) {
         item.href = href;
         if (href.startsWith("http")) { item.target = "_blank"; item.rel = "noopener"; }
+      } else {
+        item.setAttribute("role", "img");
       }
+
       item.addEventListener("click", () => {          // macOS-style launch bounce
         item.classList.remove("is-bouncing");
         void item.offsetWidth;
@@ -124,12 +149,11 @@ export function buildDock(dock: HTMLElement): void {
   const items = (): NodeListOf<HTMLElement> => dock.querySelectorAll<HTMLElement>(".dock__item");
   dock.addEventListener("mousemove", (e) => {
     items().forEach((it) => {
-      if (it.classList.contains("is-bouncing")) return;
       const r = it.getBoundingClientRect();
       const d = Math.abs(e.clientX - (r.left + r.width / 2));
       const scale = 1 + MAX * Math.max(0, 1 - d / RANGE) ** 2;
-      it.style.transform = `scale(${scale})`;
+      it.style.setProperty("--scale", scale.toFixed(3));
     });
   });
-  dock.addEventListener("mouseleave", () => items().forEach((it) => { it.style.transform = ""; }));
+  dock.addEventListener("mouseleave", () => items().forEach((it) => it.style.removeProperty("--scale")));
 }
