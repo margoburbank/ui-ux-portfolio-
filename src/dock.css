@@ -1,6 +1,6 @@
 /* macOS-style dock: glass bar, squircle icons, hover name labels */
 nav.dock {
-  gap: 7px; padding: 8px 12px; border-radius: 28px;
+  gap: 5px; padding: 8px 12px; border-radius: 28px;
   background: rgba(255,255,255,.22);
   border: 1px solid rgba(255,255,255,.5);
   box-shadow: 0 12px 32px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5);
