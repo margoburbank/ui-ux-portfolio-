@@ -13,13 +13,13 @@ const iconFiles: Partial<Record<AppId, string>> = {
   illustrator: "icons/illustrator.png",
   notes: "icons/notes.png",
   photos: "icons/photos.png",
-  vscode: "icons/vscode.png",
+  vscode: "icons/vs code.png",
   spotify: "icons/spotify.png",
   linkedin: "icons/linkedin.png",
   pinterest: "icons/pinterest.png",
   gmail: "icons/gmail.png",
   trash: "icons/trash.png",
-  caution: "icons/caution.png",
+  caution: "icons/error.png",
 };
 
   const svg = (inner: string): string =>

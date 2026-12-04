@@ -82,3 +82,10 @@ nav.dock {
 
 @media (max-width: 600px) { .dock .dock__item { --size: 44px; } nav.dock { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .dock .dock__icon, .dock .dock__label { transition: none; } }
+
+/* real PNG icons: no tile, no rim, no sheen, whatever the app */
+.dock .dock__item .dock__icon.dock__icon--img {
+  background: none; box-shadow: none; border-radius: 0; overflow: visible;
+}
+.dock .dock__item .dock__icon.dock__icon--img::after { display: none; }
+.dock .dock__icon--img img { filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
