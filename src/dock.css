@@ -11,7 +11,7 @@ nav.dock {
 
 /* each dock slot (icon + label) */
 .dock .dock__item {
-  --size: 56px; --scale: 1;
+  --size: 40px; --scale: 1;
   position: relative; display: block; width: var(--size); height: var(--size);
   padding: 0; border-radius: 0; overflow: visible;
   background: none; box-shadow: none; color: inherit; font-size: inherit;
