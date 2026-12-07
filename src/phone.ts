@@ -7,54 +7,54 @@ import type { AppId } from "./dock";
 import { openApp } from "./appwindows";
 import { asset, h, media } from "./utils";
 
-/* EDIT HERE: which extra apps sit in the grid after your projects,
-   and which four live in the phone dock at the bottom. */
-const GRID_APPS: AppId[] = ["notes", "photos", "vscode"];
-const DOCK_APPS: AppId[] = ["linkedin", "pinterest", "gmail", "spotify"];
+/* EDIT HERE */
+const DOCK_APPS: AppId[] = ["notes", "linkedin", "gmail", "photos"];   // the four icons in the bottom dock
+const FOLDER_NAME = "Extras";
+const FOLDER_APPS: AppId[] = [                                         // everything else lives in the folder
+  "indesign", "photoshop", "illustrator", "caution",
+  "vscode", "spotify", "pinterest", "trash",
+];
+const ROW_H = 118;       // px per row of icons (raise it for more breathing room, fewer rows per page)
+const PAGE_TOP = 28;     // px of space above the first row
 
-const signalSvg = `<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><g fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>`;
-const batterySvg = `<svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="19" height="9" rx="2" fill="#fff"/><path d="M24 4.5v4c1-.3 1.8-1.1 1.8-2s-.8-1.7-1.8-2z" fill="#fff" opacity=".5"/></svg>`;
+/** Puts your PNG icon in `el` if you listed one in dock.ts, otherwise the drawn icon. */
+function fillIcon(el: HTMLElement, id: AppId): void {
+  const file = iconFiles[id];
+  if (file) {
+    const im = new Image();
+    im.src = asset(file);
+    im.alt = "";
+    im.draggable = false;
+    el.append(im);
+  } else {
+    el.innerHTML = apps[id].html;
+  }
+}
 
 export function mountPhone(): { closeApp: () => void } {
   const root = h("div", "phone");
-  const screen = h("div", "phone__screen");
-  screen.style.backgroundImage = `url("${asset(site.background)}")`;
-  root.append(screen);
+  root.style.backgroundImage = `url("${asset(site.background)}")`;
 
-  /* status bar */
-  const status = h("div", "phone__status");
-  const time = h("span", "phone__time");
-  const tick = (): void => {
-    time.textContent = new Date()
-      .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
-      .replace(/\s?[AP]M/i, "");
-  };
-  tick();
-  setInterval(tick, 15000);
-  const right = h("span", "phone__sys");
-  right.innerHTML = signalSvg + batterySvg;
-  status.append(time, right);
+  /* ---------- a project opened full-screen ---------- */
+  let proj: HTMLElement | null = null;
 
-  /* app screen (a project opened full-screen) */
-  let open: HTMLElement | null = null;
-
-  const closeApp = (): void => {
-    if (!open) return;
-    const s = open;
-    open = null;
+  const closeProject = (): void => {
+    if (!proj) return;
+    const s = proj;
+    proj = null;
     s.classList.remove("is-open");
     setTimeout(() => s.remove(), 350);
   };
 
   const openProject = (p: Project, seed: number, from: HTMLElement): void => {
-    if (open) return;
+    if (proj || folder) return;
     const s = h("div", "pscreen");
     const r = from.getBoundingClientRect();
     s.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
 
     const bar = h("div", "pscreen__bar");
     const back = h("button", "pscreen__back", "‹ Home");
-    back.addEventListener("click", closeApp);
+    back.addEventListener("click", closeProject);
     bar.append(back);
 
     const body = h("div", "pscreen__body");
@@ -67,30 +67,49 @@ export function mountPhone(): { closeApp: () => void } {
 
     const home = h("button", "pscreen__home");
     home.setAttribute("aria-label", "Home");
-    home.addEventListener("click", closeApp);
+    home.addEventListener("click", closeProject);
 
     s.append(bar, body, home);
-    screen.append(s);
-    open = s;
+    root.append(s);
+    proj = s;
     requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("is-open")));
   };
 
-  /* tiles */
-  const appTile = (id: AppId, label: boolean): HTMLElement => {
+  /* ---------- the folder ---------- */
+  let folder: HTMLElement | null = null;
+
+  const closeFolder = (): void => {
+    if (!folder) return;
+    const f = folder;
+    folder = null;
+    f.classList.remove("is-open");
+    setTimeout(() => f.remove(), 300);
+  };
+
+  const openFolder = (): void => {
+    if (folder || proj) return;
+    const f = h("div", "pfolder");
+    const box = h("div", "pfolder__box");
+    const grid = h("div", "pfolder__grid");
+    FOLDER_APPS.forEach((id) => grid.append(appTile(id, true)));
+    box.append(h("div", "pfolder__name", FOLDER_NAME), grid);
+    f.append(box);
+    f.addEventListener("click", (e) => {            // tap the backdrop, or launch an app: folder closes
+      const t = e.target as HTMLElement;
+      if (t === f || t.closest(".papp")) closeFolder();
+    });
+    root.append(f);
+    folder = f;
+    requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("is-open")));
+  };
+
+  /* ---------- tiles ---------- */
+  function appTile(id: AppId, label: boolean): HTMLElement {
     const href = links[id];
     const cls = `papp papp--${id}`;
     const el: HTMLElement = href ? h("a", cls) : h("button", cls);
-    const file = iconFiles[id];                       // your PNG if you listed one in dock.ts
-    const icon = h("span", file ? "papp__icon papp__icon--img" : "papp__icon");
-    if (file) {
-      const im = new Image();
-      im.src = asset(file);
-      im.alt = "";
-      im.draggable = false;
-      icon.append(im);
-    } else {
-      icon.innerHTML = apps[id].html;
-    }
+    const icon = h("span", iconFiles[id] ? "papp__icon papp__icon--img" : "papp__icon");
+    fillIcon(icon, id);
     el.append(icon);
     if (label) el.append(h("span", "papp__label", apps[id].label));
     el.setAttribute("aria-label", apps[id].label);
@@ -102,9 +121,9 @@ export function mountPhone(): { closeApp: () => void } {
       el.addEventListener("click", () => openApp(id));
     }
     return el;
-  };
+  }
 
-  const projectTile = (p: Project, i: number): HTMLElement => {
+  function projectTile(p: Project, i: number): HTMLElement {
     const el = h("button", "papp");
     const icon = h("span", "papp__icon");
     icon.append(media(p.title, p.cover ?? p.images?.[0], i));
@@ -112,18 +131,82 @@ export function mountPhone(): { closeApp: () => void } {
     el.setAttribute("aria-label", p.title);
     el.addEventListener("click", () => openProject(p, i, el));
     return el;
-  };
+  }
 
-  const grid = h("div", "phone__grid");
-  projects.forEach((p, i) => grid.append(projectTile(p, i)));
-  GRID_APPS.forEach((id) => grid.append(appTile(id, true)));
+  function folderTile(): HTMLElement {
+    const el = h("button", "papp papp--folder");
+    const icon = h("span", "papp__icon papp__icon--folder");
+    FOLDER_APPS.slice(0, 9).forEach((id) => {
+      const mini = h("span", "papp__mini");
+      fillIcon(mini, id);
+      icon.append(mini);
+    });
+    el.append(icon, h("span", "papp__label", FOLDER_NAME));
+    el.setAttribute("aria-label", FOLDER_NAME);
+    el.addEventListener("click", openFolder);
+    return el;
+  }
 
+  /* ---------- home screen pages ---------- */
+  const pager = h("div", "phone__pages");
+  const dots = h("div", "phone__dots");
   const dock = h("div", "phone__dock");
   DOCK_APPS.forEach((id) => dock.append(appTile(id, false)));
 
-  screen.append(status, grid, dock);
-  document.body.append(root);
+  let pageIdx = 0;
+  let lastKey = "";
 
-  addEventListener("keydown", (e) => { if (e.key === "Escape") closeApp(); });
-  return { closeApp };
+  const updateDots = (): void => {
+    pageIdx = Math.round(pager.scrollLeft / (pager.clientWidth || 1));
+    dots.querySelectorAll(".phone__dot").forEach((d, k) => d.classList.toggle("is-on", k === pageIdx));
+  };
+
+  const rebuild = (): void => {
+    const w = pager.clientWidth, ht = pager.clientHeight;
+    if (!w || !ht) return;                                   // hidden (desktop mode)
+    const cols = Math.max(4, Math.min(8, Math.floor(w / 96)));
+    const rows = Math.max(1, Math.floor((ht - PAGE_TOP) / ROW_H));
+    const key = `${cols}x${rows}:${projects.length}`;
+    if (key === lastKey) return;
+    lastKey = key;
+
+    const keep = pageIdx;
+    const makers: (() => HTMLElement)[] = [
+      ...projects.map((p, i) => () => projectTile(p, i)),
+      folderTile,
+    ];
+    const per = cols * rows;
+    const count = Math.ceil(makers.length / per);
+
+    pager.replaceChildren();
+    dots.replaceChildren();
+    for (let n = 0; n < count; n++) {
+      const page = h("div", "phone__page");
+      page.style.setProperty("--cols", String(cols));
+      makers.slice(n * per, (n + 1) * per).forEach((mk) => page.append(mk()));
+      pager.append(page);
+
+      const dot = h("button", "phone__dot");
+      dot.setAttribute("aria-label", `Page ${n + 1}`);
+      dot.addEventListener("click", () => pager.scrollTo({ left: n * pager.clientWidth, behavior: "smooth" }));
+      dots.append(dot);
+    }
+    dots.hidden = count <= 1;
+    pager.scrollLeft = Math.min(keep, count - 1) * w;
+    updateDots();
+  };
+
+  pager.addEventListener("scroll", updateDots, { passive: true });
+
+  root.append(pager, dots, dock);
+  document.body.append(root);
+  new ResizeObserver(rebuild).observe(pager);
+  rebuild();
+
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (folder) closeFolder(); else closeProject();
+  });
+
+  return { closeApp: () => { closeFolder(); closeProject(); } };
 }
