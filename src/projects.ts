@@ -49,7 +49,7 @@ export const projects: Project[] = [
       { heading: "Process", text: ["I explored three concepts: ingredients, negative-space cans, and a \"cult following\" idea built around where people actually drink Arizona. The third won because it was the most ownable and worked as collectible prints.", "Tight sketches of roller blading, a gas station, and a skate park came next. In revisions I built out the skate park background, added a ramp for motion, and matched the lettering across all three so they read as one series."],
         images: ["projects/arizona concept 1.jpg", "projects/arizona concept 2.jpg", "projects/arizona concept 3.jpg"] },   // p.19, p.22
       { heading: "Final", text: "Bold color, sharp-angled flames, and the can front and center. I mocked the posters up as a wall print and an \"Arizona Land\" display to show how the series could live in a real space.",
-        images: ["projects/arizona-mockup-1.jpg", "projects/arizona-mockup-2.jpg"] }, // p.24
+        images: ["projects/arizona digital 1.JPEG", "projects/arizona digital 2.JPEG", "projects/arizona digital 3.JPEG"] }, // p.24
     ],
     deck: "/arizona process deck.pdf",
   },
