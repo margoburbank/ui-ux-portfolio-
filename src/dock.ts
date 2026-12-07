@@ -1,6 +1,7 @@
 import "./dock.css";
 import { site } from "./projects";
 import { asset, h } from "./utils";
+import { hasWindow, openApp } from "./appwindows";
 
 export type AppId =
   | "indesign" | "photoshop" | "illustrator"
@@ -136,9 +137,14 @@ export function buildDock(dock: HTMLElement): void {
 
       item.append(icon, h("span", "dock__label", apps[id].label));   // hover name, like the Mac dock
       item.setAttribute("aria-label", apps[id].label);
-      if (item instanceof HTMLAnchorElement && href) {
+            if (item instanceof HTMLAnchorElement && href) {
         item.href = href;
         if (href.startsWith("http")) { item.target = "_blank"; item.rel = "noopener"; }
+      } else if (hasWindow(id)) {
+        item.setAttribute("role", "button");
+        item.tabIndex = 0;
+        item.addEventListener("click", () => openApp(id));
+        item.addEventListener("keydown", (e) => { if (e.key === "Enter") openApp(id); });
       } else {
         item.setAttribute("role", "img");
       }
