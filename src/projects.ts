@@ -33,7 +33,7 @@ export const site: Site = {
   title: "Margo Burbank",
   background: "background.JPG",
   linkedin: "https://www.linkedin.com/in/margo-burbank/",
-  email: "you@example.com",
+  email: "margoburbank1@gmail.com",
   tools: ["Ae", "Ps", "Ai"],
 };
 

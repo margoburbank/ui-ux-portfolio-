@@ -111,7 +111,7 @@ const layout: AppId[][] = [
 /* Icons listed here become links. Anything else is just an icon. */
 const links: Partial<Record<AppId, string>> = {
   linkedin: "https://www.linkedin.com/in/margo-burbank/",
-  pinterest: "https://www.pinterest.com/yourname",   // change to your profile
+  pinterest: "https://margoburbank.vercel.app/",   // change to your profile
   gmail: `mailto:${site.email}`,
   spotify: "https://open.spotify.com",               // change to your profile if you like
 };
