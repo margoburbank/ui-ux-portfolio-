@@ -90,10 +90,19 @@ export function renderStory(p: Project, seed: number): HTMLElement {
     if (sec.images?.length) {
       const g = h("div", `story__images cols-${Math.min(sec.images.length, 3)}`);
       sec.images.forEach((f, i) => {
-        const fig = h("figure");
-        fig.append(media(p.title, f, seed + si * 3 + i));
-        g.append(fig);
-      });
+  const fig = h("figure");
+  const m = media(p.title, f, seed + si * 3 + i);
+  fig.append(m);
+  if (m instanceof HTMLImageElement) {
+    const fit = (): void => {
+      if (!m.naturalHeight) return;
+      fig.style.flex = `${m.naturalWidth / m.naturalHeight} 1 0%`;   // width share = aspect ratio
+      fig.classList.toggle("is-portrait", m.naturalHeight > m.naturalWidth);
+    };
+    if (m.complete) fit(); else m.addEventListener("load", fit);
+  }
+  g.append(fig);
+});
       d.body.append(g);
     }
     wrap.append(d.root);

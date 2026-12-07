@@ -49,3 +49,23 @@
 .gi .win__link { background: #fff; color: #111; border: .5px solid #bdbbb9; box-shadow: 0 1px 1px rgba(0,0,0,.08); font-weight: 500; }
 .gi .win__link:hover { background: #f6f5f4; }
 @media (prefers-reduced-motion: reduce) { .gi__sum::before { transition: none; } }
+
+/* Images: uncropped, flush with the text box on both sides */
+.gi .gi__body > .story__images {
+  display: flex; gap: 8px; margin-left: 0; align-items: flex-start;
+}
+.gi .story__images figure { flex: 1 1 0%; min-width: 0; }
+.gi .story__images figure > img,
+.gi .story__images figure > div {
+  width: 100%; height: auto; aspect-ratio: auto; object-fit: contain;
+}
+.gi .story__images figure > div { aspect-ratio: 4 / 3; }   /* placeholders only */
+
+/* a single vertical image: fit the window height instead of running off the bottom */
+.gi .story__images.cols-1 figure.is-portrait { flex: 0 1 auto; margin: 0 auto; }
+.gi .story__images.cols-1 figure.is-portrait > img { width: auto; max-width: 100%; max-height: 70vh; }
+
+@media (max-width: 560px) {
+  .gi .gi__body > .story__images { flex-direction: column; }
+  .gi .story__images figure { flex: none !important; width: 100%; }
+}
