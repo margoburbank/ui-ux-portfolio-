@@ -69,3 +69,6 @@
   .gi .gi__body > .story__images { flex-direction: column; }
   .gi .story__images figure { flex: none !important; width: 100%; }
 }
+
+/* keep story windows clear of the top edge and the dock */
+.win--story .win__body { max-height: calc(100vh - 240px); }

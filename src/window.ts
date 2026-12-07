@@ -182,7 +182,7 @@ function makeDraggable(w: HTMLElement, bar: HTMLElement): void {
   bar.addEventListener("pointermove", (e) => {
     if (!on) return;
     const x = Math.min(innerWidth - 80, Math.max(80 - w.offsetWidth, ox + e.clientX - sx));
-    const y = Math.min(innerHeight - 40, Math.max(0, oy + e.clientY - sy));   // keep the title bar reachable
+    const y = Math.min(innerHeight - 40, Math.max(12, oy + e.clientY - sy));  // keep the title bar reachable
     w.style.left = `${x}px`;
     w.style.top = `${y}px`;
   });
