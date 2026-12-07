@@ -3,6 +3,7 @@ import { site } from "./projects";
 import { asset, h } from "./utils";
 import { hasWindow, openApp } from "./appwindows";
 
+
 export type AppId =
   | "indesign" | "photoshop" | "illustrator"
   | "caution" | "notes" | "photos" | "vscode" | "spotify"
@@ -31,7 +32,7 @@ const petals = petalColors
   .map((c, i) => `<ellipse cx="50" cy="31" rx="12" ry="19" fill="${c}" fill-opacity=".88" transform="rotate(${i * 45} 50 50)" style="mix-blend-mode:multiply"/>`)
   .join("");
 
-const apps: Record<AppId, { label: string; html: string }> = {
+export const apps: Record<AppId, { label: string; html: string }> = {
   indesign:    { label: "Adobe InDesign",    html: "Id" },
   photoshop:   { label: "Adobe Photoshop",   html: "Ps" },
   illustrator: { label: "Adobe Illustrator", html: "Ai" },
@@ -109,7 +110,7 @@ const layout: AppId[][] = [
 ];
 
 /* Icons listed here become links. Anything else is just an icon. */
-const links: Partial<Record<AppId, string>> = {
+export const links: Partial<Record<AppId, string>> = {
   linkedin: "https://www.linkedin.com/in/margo-burbank/",
   pinterest: "https://margoburbank.vercel.app/",   // change to your profile
   gmail: `mailto:${site.email}`,

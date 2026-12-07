@@ -3,6 +3,7 @@ import { site, projects, type Project } from "./projects";
 import { openWindow } from "./window";
 import { asset, h, media, slug } from "./utils";
 import { buildDock } from "./dock";
+import { mountPhone } from "./phone";
 
 const DBL_MS = 350;        // two clicks within this = double click
 const MOVE_PX = 5;         // less movement than this = a click, not a drag
@@ -106,3 +107,14 @@ addEventListener("resize", () => {
 });
 
 buildDock(dock);
+
+/* ---------- phone mode: below this width the site becomes a phone home screen ---------- */
+const PHONE_MAX = 900;   // px; about the width of the dock, raise or lower to taste
+const phone = mountPhone();
+const phoneQuery = matchMedia(`(max-width: ${PHONE_MAX}px)`);
+const syncPhone = (): void => {
+  document.body.classList.toggle("is-phone", phoneQuery.matches);
+  if (!phoneQuery.matches) phone.closeApp();
+};
+phoneQuery.addEventListener("change", syncPhone);
+syncPhone();
