@@ -72,7 +72,7 @@ function textBox(paras: string[]): HTMLElement {
   return box;
 }
 
-function renderStory(p: Project, seed: number): HTMLElement {
+export function renderStory(p: Project, seed: number): HTMLElement {
   const wrap = h("div", "gi");
 
   const head = h("div", "gi__head");
