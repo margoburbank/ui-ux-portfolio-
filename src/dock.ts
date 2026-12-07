@@ -4,12 +4,13 @@ import { asset, h } from "./utils";
 import { hasWindow, openApp } from "./appwindows";
 
 
+
 export type AppId =
   | "indesign" | "photoshop" | "illustrator"
   | "caution" | "notes" | "photos" | "vscode" | "spotify"
   | "linkedin" | "pinterest" | "gmail" | "trash";
 
-const iconFiles: Partial<Record<AppId, string>> = {
+export const iconFiles: Partial<Record<AppId, string>> = {
   indesign: "icons/indesign.png",
   photoshop: "icons/photoshop.png",
   illustrator: "icons/illustrator.png",

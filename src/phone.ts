@@ -2,7 +2,7 @@ import "./phone.css";
 import { site, projects } from "./projects";
 import type { Project } from "./projects";
 import { renderStory } from "./window";
-import { apps, links } from "./dock";
+import { apps, links, iconFiles } from "./dock";
 import type { AppId } from "./dock";
 import { openApp } from "./appwindows";
 import { asset, h, media } from "./utils";
@@ -80,8 +80,17 @@ export function mountPhone(): { closeApp: () => void } {
     const href = links[id];
     const cls = `papp papp--${id}`;
     const el: HTMLElement = href ? h("a", cls) : h("button", cls);
-    const icon = h("span", "papp__icon");
-    icon.innerHTML = apps[id].html;
+    const file = iconFiles[id];                       // your PNG if you listed one in dock.ts
+    const icon = h("span", file ? "papp__icon papp__icon--img" : "papp__icon");
+    if (file) {
+      const im = new Image();
+      im.src = asset(file);
+      im.alt = "";
+      im.draggable = false;
+      icon.append(im);
+    } else {
+      icon.innerHTML = apps[id].html;
+    }
     el.append(icon);
     if (label) el.append(h("span", "papp__label", apps[id].label));
     el.setAttribute("aria-label", apps[id].label);
