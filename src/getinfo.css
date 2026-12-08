@@ -12,12 +12,22 @@
 .win__dot--max { background: #6ac04e; }
 .win.win--story:not(.is-active) .win__bar { background: transparent; color: #222; }
 .win.win--story:not(.is-active) .win__close, .win.win--story:not(.is-active) .win__dot { background: #d0cfce; }
-.win--story .win__body { max-height: 80vh; }
+
+/* keep story windows clear of the top edge and the dock (raise 240px for more space) */
+.win--story .win__body { max-height: calc(100vh - 240px); }
 
 .gi { padding: 14px 16px 22px; }
 .gi__head { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; }
-.gi__icon { width: 56px; height: 56px; flex: none; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0,0,0,.2); }
+
+/* header cover icon keeps its own shape (no crop, no square box) */
+.gi__icon {
+  width: auto; height: auto; max-width: 96px; max-height: 72px;
+  flex: none; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0,0,0,.2);
+}
 .gi__icon > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gi__icon > img { width: auto; height: auto; max-width: 96px; max-height: 72px; object-fit: contain; }
+.gi__icon > div { width: 56px; height: 56px; }   /* placeholder when no image */
+
 .gi__title { font-size: 1.05rem; font-weight: 700; }
 .gi__author { margin-top: 6px; font-size: 1.05rem; }
 .gi__box { margin-top: 10px; padding: 11px 14px; background: #fff; border-radius: 3px; }
@@ -45,12 +55,7 @@
 .gi__hero > div { aspect-ratio: 16 / 10; border-radius: 14px; }
 .gi .story__images figure > * { border-radius: 10px; }
 
-.gi .links { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d3d1cf; }
-.gi .win__link { background: #fff; color: #111; border: .5px solid #bdbbb9; box-shadow: 0 1px 1px rgba(0,0,0,.08); font-weight: 500; }
-.gi .win__link:hover { background: #f6f5f4; }
-@media (prefers-reduced-motion: reduce) { .gi__sum::before { transition: none; } }
-
-/* Images: uncropped, flush with the text box on both sides */
+/* Section images: uncropped, flush with the text box on both sides */
 .gi .gi__body > .story__images {
   display: flex; gap: 8px; margin-left: 0; align-items: flex-start;
 }
@@ -61,15 +66,11 @@
 }
 .gi .story__images figure > div { aspect-ratio: 4 / 3; }   /* placeholders only */
 
-@media (max-width: 560px) {
-  .gi .gi__body > .story__images { flex-direction: column; }
-  .gi .story__images figure { flex: none !important; width: 100%; }
-}
+.gi .links { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d3d1cf; }
+.gi .win__link { background: #fff; color: #111; border: .5px solid #bdbbb9; box-shadow: 0 1px 1px rgba(0,0,0,.08); font-weight: 500; }
+.gi .win__link:hover { background: #f6f5f4; }
 
-/* keep story windows clear of the top edge and the dock */
-.win--story .win__body { max-height: calc(100vh - 240px); }
-
-/* Cover images keep their own shape (no crop, no square box) */
+/* Desktop icon covers keep their own shape (no crop, no square box) */
 .icon__thumb { width: auto; height: auto; }
 .icon__thumb > img {
   width: auto; height: auto;
@@ -77,13 +78,20 @@
   max-height: 120px;   /* tallest a portrait cover can be */
   object-fit: contain;
 }
-.icon__thumb > div { width: 100px; height: 100px; }   /* gradient placeholder when no image */
+.icon__thumb > div { width: 100px; height: 100px; }   /* placeholder when no image */
 
-/* same idea for the small icon in the opened window */
-.gi__icon { width: auto; height: auto; max-width: 96px; max-height: 72px; }
-.gi__icon > img { width: auto; height: auto; max-width: 96px; max-height: 72px; object-fit: contain; }
-.gi__icon > div { width: 56px; height: 56px; }
+/* ---------- Per-project overrides ---------- */
+/* Avatar Design: smaller desktop icon (needs  el.dataset.id = id;  in main.ts) */
+.icon[data-id="avatar-design"] .icon__thumb > img { max-width: 80px; max-height: 70px; }
+/* Avatar Design: smaller cover icon inside the opened window */
+.win[data-id="avatar-design"] .gi__icon,
+.win[data-id="avatar-design"] .gi__icon > img { max-width: 40px; max-height: 40px; }
 
+@media (max-width: 560px) {
+  .gi .gi__body > .story__images { flex-direction: column; }
+  .gi .story__images figure { flex: none !important; width: 100%; }
+}
 @media (max-width: 600px) {
   .icon__thumb > img { max-width: 100px; max-height: 90px; }
 }
+@media (prefers-reduced-motion: reduce) { .gi__sum::before { transition: none; } }

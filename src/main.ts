@@ -49,6 +49,7 @@ function createIcon(p: Project, i: number): void {
   const id = slug(p.title);
   const el = h("div", "icon");
   el.tabIndex = 0;
+  el.dataset.id = id;
 
   const thumb = h("div", "icon__thumb");
   thumb.append(media(p.title, p.cover ?? p.images?.[0], i));
