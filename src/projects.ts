@@ -57,12 +57,11 @@ export const projects: Project[] = [
 
  {
     title: "Margo Resume",
-    cover: "projects/resume.pdf",        
+    cover: "projects/resume.jpg",        
     sections: [
-       { heading: "Resume", text: "The finished collection is Climbing? (simple), The Crux (toss), and On Belay? (hero), shown together with the bags and climbing gear.",
-        images: ["projects/crag-patterns.jpg"] },                                     // p.3, the three patterns
+       { heading: "Resume", 
+        images: ["projects/resume.jpg"] },  
     ],
-    deck: "decks/resume.pdf",
   }, 
   
   ];/*
