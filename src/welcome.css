@@ -23,7 +23,7 @@
   font-family: "Sacramento", "Snell Roundhand", "Apple Chancery", cursive;
   font-size: clamp(110px, 24vw, 300px);
   line-height: 1.4;
-  color: rgba(255, 255, 255, .22);                 /* see-through fill = glass body */
+  color: rgba(255,255,255,.22);               /* see-through fill = glass body */
   -webkit-text-stroke: .018em rgba(255, 255, 255, .3);   /* thickens the thin script */
   filter: url(#glass) drop-shadow(0 10px 28px rgba(0, 0, 0, .22));
   user-select: none; white-space: nowrap;
