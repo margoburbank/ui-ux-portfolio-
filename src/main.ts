@@ -4,6 +4,7 @@ import { openWindow } from "./window";
 import { asset, h, media, slug } from "./utils";
 import { buildDock } from "./dock";
 import { mountPhone } from "./phone";
+import { welcomeDone } from "./welcome";
 
 const DBL_MS = 350;        // two clicks within this = double click
 const MOVE_PX = 5;         // less movement than this = a click, not a drag
@@ -60,7 +61,7 @@ function createIcon(p: Project, i: number): void {
   const a = i * 2.39996, r = Math.sqrt(i + 0.5);
   const pos = saved[id] ?? { x: 0.5 + Math.cos(a) * r * 0.075, y: 0.45 + Math.sin(a) * r * 0.1 };
   place(el, pos.x * innerWidth - ICON_W / 2, pos.y * innerHeight - ICON_H / 2);
-  setTimeout(() => el.classList.add("is-ready"), 120 + i * 70);   // staggered pop-in on load
+  welcomeDone.then(() => setTimeout(() => el.classList.add("is-ready"), 120 + i * 70));   // staggered pop-in on load
 
   let sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
 

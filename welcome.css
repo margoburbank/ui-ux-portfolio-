@@ -1,0 +1,47 @@
+.welcome {
+  position: fixed; inset: 0; z-index: 99999;
+  display: grid; place-items: center; overflow: hidden;
+  background: #d8d8d6;
+  transition: opacity 1s ease;
+}
+.welcome.is-leaving { opacity: 0; pointer-events: none; }
+
+/* very blurred copy of your background */
+.welcome__bg {
+  position: absolute; inset: -120px;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  filter: blur(70px) saturate(1.15);
+  transform: scale(1.1);
+}
+.welcome__bg::after {            /* soft light tint so white text stays readable */
+  content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .12);
+}
+
+.welcome__word {
+  position: relative;
+  padding: 0 .25em;
+  font-family: "Allura", "Snell Roundhand", "Apple Chancery", cursive;
+  font-size: clamp(90px, 20vw, 240px);
+  line-height: 1.3;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .18);
+  user-select: none; white-space: nowrap;
+
+  /* the "pen": a soft-edged mask that sweeps left to right */
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;  mask-position: 100% 0;
+}
+.welcome.is-writing .welcome__word {
+  animation: welcome-write 3.2s cubic-bezier(.45, .05, .3, 1) forwards;
+}
+@keyframes welcome-write {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to   { -webkit-mask-position: 0 0;    mask-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome.is-writing .welcome__word { animation-duration: .01s; }
+}
