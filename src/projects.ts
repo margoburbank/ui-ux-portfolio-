@@ -56,17 +56,13 @@ export const projects: Project[] = [
 
 
  {
-    title: "Campus to Crag",
-    cover: "projects/crag hero.jpg",             // PDF p.3: the sell sheet
+    title: "Margo Resume",
+    cover: "projects/resume.pdf",        
     sections: [
-      { heading: "Overview", text: "Fjällräven's mission is to get more people outdoors. I used climbing as the bridge to campus life: ropes, carabiners, and rock faces became a three-pattern system (simple, toss, and hero) that sits on a Kånken-style backpack without losing the brand's look." },
-      { heading: "Research", text: "I studied Fjällräven's history, mission, and colors, then looked at how Vans, Rifle Paper Co., and Vera Bradley build identity through pattern. I wrote a persona, Avery, a 20-year-old student who wants a bag that lasts but doesn't look like everyone else's. Her frustrations with boring and cheap bags shaped the brief." },
-      { heading: "Process", text: ["I drew eight patterns across four themes (knots and rope, climbing holds, outdoor gear, and other equipment), each as a hero, toss, and simple version. Two sets were digitized and mocked up on backpacks.", "In critique, feedback pointed me toward bigger scale, stronger color, and different strap colors, and the carabiner pattern was picked as the hero."],
-        images: ["projects/crag-explorations.jpg", "projects/crag-mockups.jpg"] },       // p.13, p.14-15
-      { heading: "Final", text: "The finished collection is Climbing? (simple), The Crux (toss), and On Belay? (hero), shown together with the bags and climbing gear.",
+       { heading: "Resume", text: "The finished collection is Climbing? (simple), The Crux (toss), and On Belay? (hero), shown together with the bags and climbing gear.",
         images: ["projects/crag-patterns.jpg"] },                                     // p.3, the three patterns
     ],
-    deck: "decks/fjallraven-process-book.pdf",
+    deck: "decks/resume.pdf",
   }, 
   
   ];/*

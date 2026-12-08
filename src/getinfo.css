@@ -72,3 +72,22 @@
 
 /* keep story windows clear of the top edge and the dock */
 .win--story .win__body { max-height: calc(100vh - 240px); }
+
+/* Cover images keep their own shape (no crop, no square box) */
+.icon__thumb { width: auto; height: auto; }
+.icon__thumb > img {
+  width: auto; height: auto;
+  max-width: 140px;    /* widest a landscape cover can be */
+  max-height: 120px;   /* tallest a portrait cover can be */
+  object-fit: contain;
+}
+.icon__thumb > div { width: 100px; height: 100px; }   /* gradient placeholder when no image */
+
+/* same idea for the small icon in the opened window */
+.gi__icon { width: auto; height: auto; max-width: 96px; max-height: 72px; }
+.gi__icon > img { width: auto; height: auto; max-width: 96px; max-height: 72px; object-fit: contain; }
+.gi__icon > div { width: 56px; height: 56px; }
+
+@media (max-width: 600px) {
+  .icon__thumb > img { max-width: 100px; max-height: 90px; }
+}
