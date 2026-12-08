@@ -53,13 +53,29 @@ export const projects: Project[] = [
        ],
     deck: "/arizona process deck.pdf",
   },
+
   {
-      title: "Margo Resume",
-      cover: "projects/resume.jpg",
-      sections: [
-        { heading: "Resume", images: ["projects/resume.jpg"] },
-      ],
-    },
+    title: "Margo Resume",
+    cover: "projects/resume.jpg",
+    sections: [
+      { heading: "Resume", images: ["projects/resume.jpg"] },
+    ],
+  },
+
+  {
+    title: "Fjallraven Pattern Design",
+    cover: "projects/pattern final.png",         
+    sections: [
+      { heading: "Overview", text: "" },
+      { heading: "Final", text: "The final patterns are a playful take on climbing elements. This accurately aligns with Fjallraven's adventurous spirit.",
+        images: ["projects/pattern final design.jpg"] }, // p.24
+      { heading: "Research", text: "",
+        images: ["projects/pattern research 1.jpg"] },                      
+      { heading: "Process", text: [""],
+        images: ["projects/pattern process 1.jpg", "projects/pattern process.jpg"] }, 
+       ],
+    deck: "/pattern process deck.pdf",
+  },
   
   ];/*
 
