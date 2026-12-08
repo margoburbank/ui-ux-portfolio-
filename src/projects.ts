@@ -44,7 +44,7 @@ export const projects: Project[] = [
     cover: "projects/arizona hero.JPG",          // PDF p.3: the three final ads together
     sections: [
       { heading: "Overview", text: "A series of three illustrated posters celebrating Arizona’s brand identity, its loyal fans, and the everyday places where people enjoy its drinks." },
-      { heading: "Final", text: "The posters use bold colors, playful details, and recognizable imagery. The hand-drawn style reflects Arizona’s nostalgic identity, connecting its iconic packaging with the culture and places surrounding the brand.",
+      { heading: "Final Design", text: "The posters use bold colors, playful details, and recognizable imagery. The hand-drawn style reflects Arizona’s nostalgic identity, connecting its iconic packaging with the culture and places surrounding the brand.",
         images: ["projects/arizona digital 1.JPEG", "projects/arizona digital 2.JPEG", "projects/arizona digital 3.JPEG"] }, // p.24
       { heading: "Research", text: "Competitors like Snapple, Lipton, and Pure Leaf lean on realistic photography and health claims. Arizona stands apart through bold illustration and patterny blossoms.",
         images: ["projects/arizona research.jpg", "projects/arizona client research.jpg"] },                      
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     cover: "projects/pattern final.png",         
     sections: [
       { heading: "Overview", text: "" },
-      { heading: "Final", text: "The final patterns are a playful take on climbing elements. This accurately aligns with Fjallraven's adventurous spirit.",
+      { heading: "Final Design", text: "The final patterns are a playful take on climbing elements. This accurately aligns with Fjallraven's adventurous spirit.",
         images: ["projects/pattern final design.jpg"] }, // p.24
       { heading: "Research", text: "",
         images: ["projects/pattern research 1.jpg"] },                      
@@ -75,6 +75,21 @@ export const projects: Project[] = [
         images: ["projects/pattern process 1.jpg", "projects/pattern process.jpg"] }, 
        ],
     deck: "/pattern process deck.pdf",
+  },
+
+    {
+    title: "Avatar Design",
+    cover: "projects/avatar final.jpg",         
+    sections: [
+      { heading: "Overview", text: "" },
+      { heading: "Final Design", text: "The final patterns are a playful take on climbing elements. This accurately aligns with Fjallraven's adventurous spirit.",
+        images: ["projects/avatar friends.jpg"] }, 
+      { heading: "Research", text: "",
+        images: ["projects/avatar research 1.jpg", "projects/avatar research.jpg"] },                      
+      { heading: "Process", text: [""],
+        images: ["projects/avatar process.jpg",] }, 
+       ],
+    deck: "/avatar process deck.pdf",
   },
   
   ];/*
