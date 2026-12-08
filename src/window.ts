@@ -96,7 +96,7 @@ export function renderStory(p: Project, seed: number): HTMLElement {
   if (m instanceof HTMLImageElement) {
     const fit = (): void => {
       if (!m.naturalHeight) return;
-      fig.style.flex = `${m.naturalWidth / m.naturalHeight} 1 0%`;   // width share = aspect ratio
+      fig.style.flex = `${(m.naturalWidth / m.naturalHeight) * 1000} 1 0%`;  // width share = aspect ratio
       fig.classList.toggle("is-portrait", m.naturalHeight > m.naturalWidth);
     };
     if (m.complete) fit(); else m.addEventListener("load", fit);
