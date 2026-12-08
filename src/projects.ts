@@ -43,12 +43,12 @@ export const projects: Project[] = [
     title: "Arizona Tea Ad Series",
     cover: "projects/arizona hero.JPG",          // PDF p.3: the three final ads together
     sections: [
-      { heading: "Overview", text: "Arizona has barely advertised since 1992. It grew through its packaging and word of mouth, so I made its fans the story. The goal was a trio of print ads that feel like a thank-you to the people and places that built the brand, while staying instantly recognizable as Arizona." },
-      { heading: "Final", text: "Bold color, sharp-angled flames, and the can front and center. I mocked the posters up as a wall print and an \"Arizona Land\" display to show how the series could live in a real space.",
+      { heading: "Overview", text: "A series of three illustrated posters celebrating Arizona’s brand identity, its loyal fans, and the everyday places where people enjoy its drinks." },
+      { heading: "Final", text: "The posters use bold colors, playful details, and recognizable imagery. The hand-drawn style reflects Arizona’s nostalgic identity, connecting its iconic packaging with the culture and places surrounding the brand.",
         images: ["projects/arizona digital 1.JPEG", "projects/arizona digital 2.JPEG", "projects/arizona digital 3.JPEG"] }, // p.24
-      { heading: "Research", text: "Competitors like Snapple, Lipton, and Pure Leaf lean on realistic photography and health claims. Arizona stands apart through bold illustration and pattern, so I doubled down on that instead of competing on realism. A mind map of the brand pulled out its strongest associations: cherry blossoms, the 99-cent price, gas stations, and skate culture.",
+      { heading: "Research", text: "Competitors like Snapple, Lipton, and Pure Leaf lean on realistic photography and health claims. Arizona stands apart through bold illustration and patterny blossoms.",
         images: ["projects/arizona research.jpg", "projects/arizona client research.jpg"] },                      
-      { heading: "Process", text: ["I explored three concepts: ingredients, negative-space cans, and a \"cult following\" idea built around where people actually drink Arizona. The third won because it was the most ownable and worked as collectible prints.", "Tight sketches of roller blading, a gas station, and a skate park came next. In revisions I built out the skate park background, added a ramp for motion, and matched the lettering across all three so they read as one series."],
+      { heading: "Process", text: ["Explored three concepts: ingredients, negative-space cans, and a \"cult following\" idea built around where people actually drink Arizona."],
         images: ["projects/arizona concept 1.jpg", "projects/arizona concept 2.jpg", "projects/arizona concept 3.jpg"] },   // p.19, p.22
        ],
     deck: "/arizona process deck.pdf",
