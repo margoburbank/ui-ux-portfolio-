@@ -53,16 +53,13 @@ export const projects: Project[] = [
        ],
     deck: "/arizona process deck.pdf",
   },
-
-
- {
-    title: "Margo Resume",
-    cover: "projects/resume.jpg",        
-    sections: [
-       { heading: "Resume", 
-        images: ["projects/resume.jpg"] },  
-    ],
-  }, 
+  {
+      title: "Margo Resume",
+      cover: "projects/resume.jpg",
+      sections: [
+        { heading: "Resume", images: ["projects/resume.jpg"] },
+      ],
+    },
   
   ];/*
 
