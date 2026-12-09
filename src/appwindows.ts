@@ -30,8 +30,8 @@ const seedNotes: { when: Date; text: string }[] = [
    { file: "hike.jpg", caption: "Mt. Tam" }
    While this list is empty, placeholder tiles are shown. */
 const gallery: { file: string; caption?: string }[] = [
-  { file: "gallery scion", caption: "An acrylic painting of a Scion FR-S from different perspectives for my art portfolio: Roots." },
-  { file: "gallery take root", caption: "A mixed media piece for my portfolio: Roots" },
+  { file: "gallery scion.jpg", caption: "An acrylic painting of a Scion FR-S from different perspectives for my art portfolio: Roots." },
+  { file: "gallery take root.jpg", caption: "A mixed media piece for my portfolio: Roots" },
 ];
 /* ===================================================== */
 
