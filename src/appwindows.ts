@@ -26,9 +26,7 @@ const seedNotes: { when: Date; text: string }[] = [
   { when: new Date(Date.now() - 9 * DAY), text: "About Me\nHi, I'm Margo Burbank I am originally from Memphis, Tenneessee, and currently am a senior at Chapman University. I'm majoring in Computer science and minoring in electrical engineering and graphic design. My passions for technology and art come together in my combination of different majors and minors." },
 ];
 
-/* EDIT HERE: gallery photos. Put files in public/images/gallery/ and list them:
-   { file: "hike.jpg", caption: "Mt. Tam" }
-   While this list is empty, placeholder tiles are shown. */
+/* EDIT HERE: gallery photos. Put files in public/images/gallery/ and list them: */
 const gallery: { file: string; caption?: string }[] = [
   { file: "gallery scion.jpg", caption: "An acrylic painting of a Scion FR-S from different perspectives for my art portfolio: Roots." },
   { file: "gallery take root.jpg", caption: "A mixed media piece for my portfolio: Roots" },
@@ -224,9 +222,9 @@ function openGallery(): void {
     cell.addEventListener("click", () => {
       const back = h("button", "xg__back", "‹ Back");
       back.addEventListener("click", () => { view.hidden = true; });
-      const big = h("div", "xg__big");
-      big.append(tile(it, i));
-      view.replaceChildren(back, big, h("div", "xg__cap", it.caption ?? ""));
+      const fig = h("figure", "xg__fig");
+      fig.append(tile(it, i), h("figcaption", "xg__cap", it.caption ?? ""));
+      view.replaceChildren(back, fig);
       view.hidden = false;
     });
     grid.append(cell);

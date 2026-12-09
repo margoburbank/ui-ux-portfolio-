@@ -79,9 +79,16 @@
 .xg__view { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: #fff; padding: 10px 14px 16px; }
 .xg__view[hidden] { display: none; }
 .xg__back { align-self: flex-start; padding: 4px 8px; border: 0; background: none; color: #2a5bd7; font: 1rem inherit; font-family: inherit; cursor: pointer; }
-.xg__big { flex: 1; min-height: 0; display: grid; place-items: center; }
-.xg__big > img, .xg__big > .xg__ph { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; }
-.xg__big > .xg__ph { width: min(420px, 100%); aspect-ratio: 4 / 3; }
-.xg__cap { padding-top: 10px; text-align: center; font-size: .9rem; color: #555; min-height: 1.4em; }
-
+.xg__view { overflow: auto; }
+.xg__fig { margin: auto; display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.xg__fig > img {
+  display: block; width: auto; height: auto; border-radius: 6px;
+  max-width: calc(min(720px, 94vw) - 32px);     /* never wider than the window */
+  max-height: calc(min(520px, 76vh) - 140px);   /* leaves room for Back + caption */
+}
+.xg__fig > .xg__ph { width: min(420px, calc(94vw - 32px)); aspect-ratio: 4 / 3; border-radius: 6px; }
+.xg__cap {
+  width: 0; min-width: 100%;                    /* caption is exactly as wide as the picture */
+  padding-top: 10px; text-align: center; font-size: .9rem; line-height: 1.4; color: #555;
+}
 @media (prefers-reduced-motion: reduce) { .xw, .xg__cell > * { transition: none; } }
