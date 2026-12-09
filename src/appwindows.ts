@@ -21,9 +21,9 @@ const alerts: Partial<Record<AppId, Alert>> = {
 /* EDIT HERE: your notes. First line = the note's title (like Apple Notes). */
 const DAY = 86400000;
 const seedNotes: { when: Date; text: string }[] = [
-  { when: new Date(), text: "Welcome\nThis is where I keep things I'm thinking about. Click into any note and type." },
-  { when: new Date(Date.now() - 2 * DAY), text: "Things I'm into\nFilm photography\nThrifting\nType specimens\nClimbing" },
-  { when: new Date(Date.now() - 9 * DAY), text: "Design ideas\nA poster series about places I've lived." },
+  { when: new Date(), text: "Welcome\nTo my portfolio. I hope you enjoy browsing!" },
+  { when: new Date(Date.now() - 2 * DAY), text: "Things I'm into\nFilm photography\nThrifting\nMatcha\nClimbing" },
+  { when: new Date(Date.now() - 9 * DAY), text: "About Me\nHi, I'm Margo Burbank I am originally from Memphis, Tenneessee, and currently am a senior at Chapman University. I'm majoring in Computer science and minoring in electrical engineering and graphic design. My passions for technology and art come together in my combination of different majors and minors." },
 ];
 
 /* EDIT HERE: gallery photos. Put files in public/images/gallery/ and list them:
