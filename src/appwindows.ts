@@ -110,11 +110,11 @@ function openAlert(id: AppId, a: Alert): void {
 
 /* ---------- Notes (Apple Notes look) ---------- */
 function buildNotes(body: HTMLElement): void {
-  const notes = seedNotes.map((n) => ({ ...n }));
+  const notes = seedNotes;          // read-only: the notes come straight from the list above
   let cur = 0, q = "";
 
   const lines = (t: string): string[] => t.split("\n");
-  const titleOf = (t: string): string => lines(t)[0].trim() || "New Note";
+  const titleOf = (t: string): string => lines(t)[0].trim() || "Untitled";
   const previewOf = (t: string): string => lines(t).slice(1).find((l) => l.trim()) ?? "No additional text";
   const short = (d: Date): string =>
     d.toDateString() === new Date().toDateString()
@@ -139,18 +139,13 @@ function buildNotes(body: HTMLElement): void {
   const search = h("input", "xn__search");
   search.type = "search";
   search.placeholder = "Search";
-  const compose = h("button", "xn__compose");
-  compose.setAttribute("aria-label", "New note");
-  compose.innerHTML = composeSvg;
-  tools.append(search, compose);
+  tools.append(search);                       // no "new note" button
   const list = h("div", "xn__list");
   mid.append(tools, list);
 
   const pane = h("div", "xn__pane");
   const date = h("div", "xn__date");
-  const editor = h("div", "xn__editor");
-  editor.contentEditable = "true";
-  editor.spellcheck = false;
+  const editor = h("div", "xn__editor");      // not editable: text can be selected and copied only
   pane.append(date, editor);
 
   root.append(side, mid, pane);
@@ -172,7 +167,6 @@ function buildNotes(body: HTMLElement): void {
 
   const renderEditor = (): void => {
     const n = notes[cur];
-    editor.contentEditable = n ? "true" : "false";
     date.textContent = n ? long(n.when) : "";
     editor.replaceChildren(...(n ? lines(n.text) : []).map((l) => {
       const d = document.createElement("div");
@@ -181,20 +175,7 @@ function buildNotes(body: HTMLElement): void {
     }));
   };
 
-  editor.addEventListener("input", () => {
-    const n = notes[cur];
-    if (!n) return;
-    n.text = editor.children.length
-      ? [...editor.children].map((c) => c.textContent ?? "").join("\n")
-      : editor.innerText;
-    renderList();
-  });
   search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); renderList(); });
-  compose.addEventListener("click", () => {
-    notes.unshift({ when: new Date(), text: "" });
-    cur = 0; q = ""; search.value = "";
-    renderList(); renderEditor(); editor.focus();
-  });
 
   renderList();
   renderEditor();
