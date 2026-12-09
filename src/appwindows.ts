@@ -10,12 +10,12 @@ interface Alert { title: string; heading: string; message: string; kind: "error"
 
 const FUNNY = "Funny error message coming soon.";
 const alerts: Partial<Record<AppId, Alert>> = {
-  indesign:    { title: "Adobe InDesign",    heading: "Something went wrong", message: FUNNY, kind: "error" },
-  photoshop:   { title: "Adobe Photoshop",   heading: "Something went wrong", message: FUNNY, kind: "error" },
-  illustrator: { title: "Adobe Illustrator", heading: "Something went wrong", message: FUNNY, kind: "error" },
-  caution:     { title: "Caution",           heading: "Something went wrong", message: FUNNY, kind: "error" },
-  trash:       { title: "Trash",             heading: "Something went wrong", message: FUNNY, kind: "error" },
-  vscode:      { title: "Visual Studio Code", heading: "Under construction",  message: "Coding projects in the works.", kind: "info" },
+  indesign:    { title: "Adobe InDesign",    heading: "Disk full",          message: "You have run out of disk space.", kind: "error" },
+  photoshop:   { title: "Adobe Photoshop",   heading: "Scratch disks full", message: "Your scratch disks are full. Try deleting 400 layers.", kind: "error" },
+  illustrator: { title: "Adobe Illustrator", heading: "Something went wrong", message: FUNNY, kind: "error",  },
+  caution:     { title: "Caution",           heading: "Something went wrong", message: "Force quit some apps.", kind: "error" },
+  trash:       { title: "Trash",             heading: "Something went wrong", message: "Why'd you want to look in here", kind: "error" },
+  vscode:      { title: "Visual Studio Code", heading: "Under construction", message: "Coding projects in the works.", kind: "info" },
 };
 
 /* EDIT HERE: your notes. First line = the note's title (like Apple Notes). */
@@ -29,8 +29,10 @@ const seedNotes: { when: Date; text: string }[] = [
 /* EDIT HERE: gallery photos. Put files in public/images/gallery/ and list them:
    { file: "hike.jpg", caption: "Mt. Tam" }
    While this list is empty, placeholder tiles are shown. */
-const gallery: { file: string; caption?: string }[] = [];
-
+const gallery: { file: string; caption?: string }[] = [
+  { file: "gallery scion", caption: "An acrylic painting of a Scion FR-S from different perspectives for my art portfolio: Roots." },
+  { file: "gallery take root", caption: "A mixed media piece for my portfolio: Roots" },
+];
 /* ===================================================== */
 
 const icons = {
